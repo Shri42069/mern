@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MERN Interview Revision</title>
 <style>
 :root{--bg:#f4f6f8;--card:#fff;--ink:#1b222c;--mute:#5d6877;--line:#dde2e8;--accent:#0b6e8a;--code:#e9eef3;--ok:#1f8a4c}
@@ -48,6 +48,31 @@ h3{margin:22px 0 10px;font-size:1.05rem;color:var(--mute);font-weight:600}
 .deeper>summary{padding:6px 0;color:var(--accent);font-weight:600}
 .deeper>div{padding-left:2.2ch;border-left:2px solid var(--line);margin-left:.5ch}
 .it .ans{padding-bottom:12px}
+@media (max-width:760px){
+body{font-size:15.5px;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);-webkit-tap-highlight-color:transparent}
+.layout{display:block;padding:0 12px 28px}
+aside{position:sticky;top:0;z-index:5;background:var(--bg);margin:0 -12px 12px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;border-bottom:1px solid var(--line)}
+aside h1{font-size:1rem;margin:0 0 6px}
+aside p{display:none}
+nav{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;width:auto;gap:8px;min-height:44px;align-items:center;margin:0;border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--card);scroll-snap-align:center}
+nav button[aria-current=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+nav button[aria-current=true] small{color:inherit}
+.total{margin-top:8px;display:flex;align-items:center;gap:10px;font-size:.8rem}
+.total .bar{flex:1;margin:0}
+.tools{gap:8px}
+.tools input{flex:1 1 100%;min-height:44px}
+.tools button{flex:1;min-height:44px}
+h2{font-size:1.3rem}
+summary{padding:14px;min-height:48px}
+.ans{padding:0 14px 14px}
+.ans label{min-height:44px}
+.ans input[type=checkbox]{width:20px;height:20px}
+pre{font-size:.8rem;padding:10px}
+.deeper>div{padding-left:12px;margin-left:0}
+summary,.ans p{overflow-wrap:anywhere}
+}
 </style>
 </head>
 <body>
@@ -581,7 +606,7 @@ function nav(){
     b.onclick=()=>{cur=t[0];query="";$("q").value="";render();scrollTo({top:0})};
     $("nav").appendChild(b)});
   $("tot").textContent=`${D} of ${N} revised`;
-  $("barfill").style.width=(D/N*100)+"%";
+  $("barfill").style.width=(D/N*100)+"%";const ac=$("nav").querySelector("[aria-current]");if(ac&&matchMedia("(max-width:760px)").matches)ac.scrollIntoView({inline:"center",block:"nearest"});
 }
 function item(x){
   const d=document.createElement("details");d.className="it"+(done[x.k]?" done":"");
